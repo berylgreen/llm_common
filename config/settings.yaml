@@ -1,0 +1,55 @@
+# ==========================================
+# 大模型 API 调用配置文件
+# ==========================================
+
+# 指定当前使用哪个配置节点
+current_active_profile: "openai_proxy"
+
+# ==========================================
+# 模型配置池 (Profiles)
+# ==========================================
+profiles:
+  # 方案 A: OpenAI 官方 API
+  openai_official:
+    provider_type: "openai"
+    model_name: "gpt-4o"
+    api_key_env_var: "OPENAI_API_KEY"
+    network:
+      use_custom_url: false
+      custom_base_url: ""
+
+  # 方案 B: OpenAI 反向代理
+  openai_proxy:
+    provider_type: "openai"
+    model_name: "gpt-5.2-codex"
+    api_key_env_var: "OPENAI_PROXY_KEY"
+    network:
+      use_custom_url: true
+      custom_base_url: "https://newapi.tunecoder.com/v1"
+
+  # 方案 C: Gemini 官方 API
+  gemini_official:
+    provider_type: "gemini"
+    model_name: "gemini-2.5-flash"
+    api_key_env_var: "GEMINI_API_KEY"
+    network:
+      use_custom_url: false
+      custom_base_url: ""
+
+  # 方案 D: Gemini 反向代理
+  gemini_proxy:
+    provider_type: "gemini"
+    model_name: "gemini-2.5-flash"
+    api_key_env_var: "GEMINI_PROXY_KEY"
+    network:
+      use_custom_url: true
+      custom_base_url: "http://127.0.0.1:7861/"
+
+  # 方案 E: 本地模型 (Ollama / OpenAI 兼容接口)
+  local_ollama:
+    provider_type: "openai"
+    model_name: "llama3"
+    api_key_env_var: "OLLAMA_KEY"
+    network:
+      use_custom_url: true
+      custom_base_url: "http://localhost:11434/v1/"
